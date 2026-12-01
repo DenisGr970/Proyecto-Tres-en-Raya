@@ -158,6 +158,10 @@ public class InterfazPrincipal extends javax.swing.JFrame {
 
     private void btnNuevaPartidaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNuevaPartidaActionPerformed
         // TODO add your handling code here:
+        
+        
+        
+        
     }//GEN-LAST:event_btnNuevaPartidaActionPerformed
 
     /**
