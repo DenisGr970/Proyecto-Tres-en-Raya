@@ -22,7 +22,7 @@ public class Tablero {
   public static  final char humano = 'X';
  public static   final char maquina = 'O';
  public static  final char  vacia = ' ';
- private static final int[][] matriz = {
+ public static final int[][] matriz = {
      
      {0,3,6},{1,4,7},{2,5,8}, // Columnas
      {0,1,2},{3,4,5},{6,7,8}, // Filas
