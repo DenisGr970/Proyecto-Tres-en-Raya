@@ -4,6 +4,22 @@
  */
 package FrontEnd;
 
+import java.awt.Color;
+import javax.swing.JOptionPane;
+import javax.swing.ButtonGroup;
+import java.awt.BasicStroke;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.Point;
+import javax.swing.JButton;
+import javax.swing.JComponent;
+import javax.swing.SwingUtilities;
+import javax.swing.Timer;
+
+import BackEnd.JugadorAleatorio;
+import BackEnd.JugadorIA;
+import BackEnd.Tablero;
+
 /**
  *
  * @author 2DAM
@@ -16,6 +32,54 @@ public class InterfazPrincipal extends javax.swing.JFrame {
     public InterfazPrincipal() {
         initComponents();
         recorrerMatriz();
+        interfazChula();
+        establecerIcono();
+
+        ButtonGroup grupo = new ButtonGroup();
+        grupo.add(btnQuienEmpieza1);
+        grupo.add(btnQuienEmpieza2);
+        btnQuienEmpieza1.setSelected(true);
+
+        actualizarMarcador();
+
+        btnBorrarMarcador.addActionListener(e -> {
+            ganadasHumano = 0;
+            ganadasMaquina = 0;
+            empates = 0;
+            actualizarMarcador();
+        });
+
+        setGlassPane(new JComponent() {
+            @Override
+            protected void paintComponent(Graphics g) {
+                if (btnInicio != null && btnFin != null) {
+
+                    Point p1 = SwingUtilities.convertPoint(btnInicio, btnInicio.getWidth() / 2, btnInicio.getHeight() / 2, this);
+                    Point p2 = SwingUtilities.convertPoint(btnFin, btnFin.getWidth() / 2, btnFin.getHeight() / 2, this);
+
+                    Graphics2D g2 = (Graphics2D) g;
+                    g2.setColor(Color.RED);
+                    g2.setStroke(new BasicStroke(6));
+                    g2.drawLine(p1.x, p1.y, p2.x, p2.y);
+                }
+            }
+        });
+    }
+
+    private void establecerIcono() {
+        try {
+
+            java.net.URL urlIcono = getClass().getResource("/recursos/icono.jpeg");
+
+            if (urlIcono != null) {
+                java.awt.Image icono = new javax.swing.ImageIcon(urlIcono).getImage();
+                this.setIconImage(icono);
+            } else {
+                System.err.println("No se pudo encontrar el icono en la ruta especificada.");
+            }
+        } catch (Exception e) {
+            System.err.println("Error al cargar el icono: " + e.getMessage());
+        }
     }
 
     /**
@@ -158,10 +222,24 @@ public class InterfazPrincipal extends javax.swing.JFrame {
 
     private void btnNuevaPartidaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNuevaPartidaActionPerformed
         // TODO add your handling code here:
+        tablero.reiniciar();
+        finPartida = false;
+        btnInicio = null;
+        btnFin = null;
+        getGlassPane().setVisible(false);
+        repaint();
+
+        for (int f = 0; f < 3; f++) {
+            for (int c = 0; c < 3; c++) {
+                botones[f][c].setText("");
+                botones[f][c].setBackground(new Color(38, 44, 56));
+            }
+        }
+        if (btnQuienEmpieza2.isSelected()) {
+            ejecutarTurnoMaquina();
         
-        
-        
-        
+        }
+
     }//GEN-LAST:event_btnNuevaPartidaActionPerformed
 
     /**
@@ -199,42 +277,204 @@ public class InterfazPrincipal extends javax.swing.JFrame {
         });
     }
     private javax.swing.JButton[][] botones = new javax.swing.JButton[3][3];
+    private Tablero tablero = new Tablero();
+    private JugadorIA ia = new JugadorIA();
+    private JugadorAleatorio aleatorio = new JugadorAleatorio();
+    private boolean finPartida = false;
+    private int ganadasHumano = 0;
+    private int ganadasMaquina = 0;
+    private int empates = 0;
+    private JButton btnInicio = null;
+    private JButton btnFin = null;
+    private boolean turnoMaquina = false;
+private javax.swing.Timer timerMaquina;
+    
+    
+    
+    
+    
     
     private void recorrerMatriz() {
-        
-        for(int fila = 0; fila<3;fila++) {
-            
-            for(int col = 0; col<3; col++) {
-                
+
+        for (int fila = 0; fila < 3; fila++) {
+
+            for (int col = 0; col < 3; col++) {
+
                 javax.swing.JButton btn = new javax.swing.JButton("");
-                btn.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD,40));
-                
+                btn.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 40));
+
                 final int f = fila;
                 final int c = col;
-                
-                btn.addActionListener( e -> {
+
+                btn.addActionListener(e -> {
+
                     
-                    System.out.println("Casilla pulsada: " + f + ", " + c );
                     
+                    
+                    int pos = f * 3 + c;
+
+                    if (finPartida || turnoMaquina || !tablero.estaLibre(pos)) {
+                        return;
+                    }
+
+                    tablero.poner(pos, Tablero.humano);
+                    btn.setText("X");
+
+                    if (comprobarFin()) {
+                        return;
+                    }
+                    
+                    ejecutarTurnoMaquina();
+                    
+
+         
                 });
-                
+
                 botones[fila][col] = btn;
                 panelTablero.add(btn);
-                
+
             }
-            
-            
-            
+
         }
-        
-        
-        
+
     }
     
+    private void ejecutarTurnoMaquina() {
+    turnoMaquina = true;
+
+    timerMaquina = new javax.swing.Timer(400, e -> {
+        String modo = jComboBox1.getSelectedItem().toString();
+        int posMaquina;
+
+        if (modo.equals("IA")) {
+            posMaquina = ia.elegirMovimiento(tablero);
+        } else {
+            posMaquina = aleatorio.elegirMovimiento(tablero);
+        }
+
+        tablero.poner(posMaquina, Tablero.maquina);
+        botones[posMaquina / 3][posMaquina % 3].setText("O");
+
+        comprobarFin();
+        turnoMaquina = false;
+    });
+
+    timerMaquina.setRepeats(false);
+    timerMaquina.start();
+}
     
-    
-    
-    
+
+    private boolean comprobarFin() {
+        char g = tablero.ganador();
+
+        if (g != Tablero.vacia) {
+            finPartida = true;
+            marcarGanador();
+
+            if (g == Tablero.humano) {
+                ganadasHumano++;
+                actualizarMarcador();
+                JOptionPane.showMessageDialog(this, "¡Has ganado!");
+            } else {
+                ganadasMaquina++;
+                actualizarMarcador();
+                JOptionPane.showMessageDialog(this, "Gana la máquina");
+            }
+            return true;
+        }
+
+        if (tablero.estaLleno()) {
+            finPartida = true;
+            empates++;
+            actualizarMarcador();
+            JOptionPane.showMessageDialog(this, "¡Empate!");
+            return true;
+        }
+
+        return false;
+    }
+
+    private void marcarGanador() {
+        char[] c = tablero.getCeldas();
+
+        for (int i = 0; i < Tablero.matriz.length; i++) {
+            int a = Tablero.matriz[i][0];
+            int b = Tablero.matriz[i][1];
+            int d = Tablero.matriz[i][2];
+
+            if (c[a] != Tablero.vacia && c[a] == c[b] && c[a] == c[d]) {
+                btnInicio = botones[a / 3][a % 3];
+                btnFin = botones[d / 3][d % 3];
+                getGlassPane().setVisible(true);
+                getGlassPane().repaint();
+                break;
+            }
+        }
+    }
+
+    private void actualizarMarcador() {
+        texto1.setText("Tú: " + ganadasHumano + "  |  IA: " + ganadasMaquina + "  |  Empates: " + empates);
+    }
+
+    private void interfazChula() {
+
+        setTitle("Tres en Raya - IA Minimax");
+        setLocationRelativeTo(null);
+
+        Color fondo = new Color(24, 28, 36);
+        Color colorCasilla = new Color(38, 44, 56);
+        Color textoClaro = new Color(235, 240, 245);
+        Color azulBoton = new Color(59, 130, 246);
+        Color grisBoton = new Color(71, 85, 105);
+
+        jPanel1.setBackground(fondo);
+        panelTablero.setBackground(fondo);
+
+        titulo.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 34));
+        titulo.setForeground(new Color(250, 204, 21));
+
+        texto1.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 18));
+        texto1.setForeground(textoClaro);
+
+        textoMODO.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 16));
+        textoMODO.setForeground(new Color(148, 163, 184));
+
+        txtEmpieza.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 16));
+        txtEmpieza.setForeground(new Color(148, 163, 184));
+
+        btnQuienEmpieza1.setBackground(fondo);
+        btnQuienEmpieza1.setForeground(textoClaro);
+        btnQuienEmpieza1.setFocusPainted(false);
+
+        btnQuienEmpieza2.setBackground(fondo);
+        btnQuienEmpieza2.setForeground(textoClaro);
+        btnQuienEmpieza2.setFocusPainted(false);
+
+        jComboBox1.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 14));
+
+        btnNuevaPartida.setBackground(azulBoton);
+        btnNuevaPartida.setForeground(Color.WHITE);
+        btnNuevaPartida.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 13));
+        btnNuevaPartida.setFocusPainted(false);
+        btnNuevaPartida.setBorderPainted(false);
+
+        btnBorrarMarcador.setBackground(grisBoton);
+        btnBorrarMarcador.setForeground(Color.WHITE);
+        btnBorrarMarcador.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 13));
+        btnBorrarMarcador.setFocusPainted(false);
+        btnBorrarMarcador.setBorderPainted(false);
+
+        for (int f = 0; f < 3; f++) {
+            for (int c = 0; c < 3; c++) {
+                botones[f][c].setBackground(colorCasilla);
+                botones[f][c].setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 48));
+                botones[f][c].setFocusPainted(false);
+                botones[f][c].setBorder(javax.swing.BorderFactory.createLineBorder(new Color(55, 65, 81), 2));
+            }
+        }
+    }
+
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBorrarMarcador;
     private javax.swing.JButton btnNuevaPartida;

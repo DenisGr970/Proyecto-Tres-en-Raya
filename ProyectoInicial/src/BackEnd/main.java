@@ -9,28 +9,24 @@ package BackEnd;
  * @author 2DAM
  */
 public class main {
-    
+
     public static void main(String[] args) {
-        
-        
+
         Tablero t = new Tablero();
- 
-        t.poner(4, Tablero.humano);
-        System.out.println(t.movimientosLibres());
-        
- JugadorAleatorio j = new JugadorAleatorio();
- 
- int pos = j.elegirMovimiento(t);
-        System.out.println(pos);
- 
- 
- 
- 
-        
+        JugadorIA ia = new JugadorIA();
+
+        t.poner(0, Tablero.humano);
+
+        long inicio = System.nanoTime();
+        int mejorJugada = ia.elegirMovimiento(t);
+        long fin = System.nanoTime();
+
+        double tiempoMs = (fin - inicio) / 1_000_000.0;
+
+        System.out.println("Casilla elegida por la IA: " + mejorJugada);
+        System.out.println("Nodos evaluados: " + ia.getNodosEvaluados());
+        System.out.println("Tiempo de ejecucion: " + tiempoMs);
+
     }
-    
-    
-    
-    
-    
+
 }

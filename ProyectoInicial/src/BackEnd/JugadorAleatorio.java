@@ -12,24 +12,17 @@ import java.util.Random;
  * @author 2DAM
  */
 public class JugadorAleatorio {
-    
-Random random = new Random();
-    
-    
-public int elegirMovimiento(Tablero t) {
-    
-    ArrayList<Integer> libres = t.movimientosLibres();
-    
-    int indice = random.nextInt(libres.size());
-    
-    return libres.get(indice);
-    
-}
-    
- 
-    
 
-    
-    
-    
+    Random random = new Random();
+
+    public int elegirMovimiento(Tablero t) {
+
+        ArrayList<Integer> libres = t.movimientosLibres();
+
+        int indice = random.nextInt(libres.size());
+
+        return libres.get(indice);
+
+    }
+
 }
