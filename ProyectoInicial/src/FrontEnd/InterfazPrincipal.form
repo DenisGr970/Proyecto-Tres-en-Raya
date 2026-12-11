@@ -158,7 +158,7 @@
             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="17" green="c5" red="bb" type="rgb"/>
             </Property>
-            <Property name="text" type="java.lang.String" value="Tres en rayas"/>
+            <Property name="text" type="java.lang.String" value="Tres en raya"/>
           </Properties>
         </Component>
         <Component class="javax.swing.JComboBox" name="jComboBox1">

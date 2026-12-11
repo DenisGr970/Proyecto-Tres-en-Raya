@@ -122,7 +122,7 @@ public class InterfazPrincipal extends javax.swing.JFrame {
 
         titulo.setFont(new java.awt.Font("Showcard Gothic", 0, 36)); // NOI18N
         titulo.setForeground(new java.awt.Color(187, 197, 23));
-        titulo.setText("Tres en rayas");
+        titulo.setText("Tres en raya");
 
         jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Aleatorio", "IA" }));
 
@@ -246,35 +246,30 @@ public class InterfazPrincipal extends javax.swing.JFrame {
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
+        
+        System.out.println("ENTRANDO EN EL MAIN");
+        
+ try {
+        for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+            if ("Nimbus".equals(info.getName())) {
+                javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                break;
             }
-        } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(InterfazPrincipal.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(InterfazPrincipal.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(InterfazPrincipal.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(InterfazPrincipal.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
-        //</editor-fold>
+    } catch (Throwable ex) {
+        ex.printStackTrace();
+    }
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                new InterfazPrincipal().setVisible(true);
-            }
-        });
+    java.awt.EventQueue.invokeLater(() -> {
+        try {
+            
+            System.out.println("CREANDO LA INTERFAZ");
+            
+            new InterfazPrincipal().setVisible(true);
+        } catch (Throwable ex) {
+            ex.printStackTrace();
+        }
+    });
     }
     private javax.swing.JButton[][] botones = new javax.swing.JButton[3][3];
     private Tablero tablero = new Tablero();
