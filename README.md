@@ -5,4 +5,4 @@ El proyecto se ha desarrollado en Java, utilizando el IDE NetBeans y para la int
 
 
 
-<img width="858" height="452" alt="image" src="https://github.com/user-attachments/assets/f20c11e5-087f-4a07-b0c3-77be52b90afd" />
+<img width="857" height="447" alt="image" src="https://github.com/user-attachments/assets/9a8a7b37-facb-43f2-a122-36de35543427" />
