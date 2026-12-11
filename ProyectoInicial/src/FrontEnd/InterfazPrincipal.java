@@ -237,7 +237,7 @@ public class InterfazPrincipal extends javax.swing.JFrame {
         }
         if (btnQuienEmpieza2.isSelected()) {
             ejecutarTurnoMaquina();
-        
+
         }
 
     }//GEN-LAST:event_btnNuevaPartidaActionPerformed
@@ -287,13 +287,8 @@ public class InterfazPrincipal extends javax.swing.JFrame {
     private JButton btnInicio = null;
     private JButton btnFin = null;
     private boolean turnoMaquina = false;
-private javax.swing.Timer timerMaquina;
-    
-    
-    
-    
-    
-    
+    private javax.swing.Timer timerMaquina;
+
     private void recorrerMatriz() {
 
         for (int fila = 0; fila < 3; fila++) {
@@ -308,9 +303,6 @@ private javax.swing.Timer timerMaquina;
 
                 btn.addActionListener(e -> {
 
-                    
-                    
-                    
                     int pos = f * 3 + c;
 
                     if (finPartida || turnoMaquina || !tablero.estaLibre(pos)) {
@@ -323,11 +315,9 @@ private javax.swing.Timer timerMaquina;
                     if (comprobarFin()) {
                         return;
                     }
-                    
-                    ejecutarTurnoMaquina();
-                    
 
-         
+                    ejecutarTurnoMaquina();
+
                 });
 
                 botones[fila][col] = btn;
@@ -338,31 +328,30 @@ private javax.swing.Timer timerMaquina;
         }
 
     }
-    
+
     private void ejecutarTurnoMaquina() {
-    turnoMaquina = true;
+        turnoMaquina = true;
 
-    timerMaquina = new javax.swing.Timer(400, e -> {
-        String modo = jComboBox1.getSelectedItem().toString();
-        int posMaquina;
+        timerMaquina = new javax.swing.Timer(400, e -> {
+            String modo = jComboBox1.getSelectedItem().toString();
+            int posMaquina;
 
-        if (modo.equals("IA")) {
-            posMaquina = ia.elegirMovimiento(tablero);
-        } else {
-            posMaquina = aleatorio.elegirMovimiento(tablero);
-        }
+            if (modo.equals("IA")) {
+                posMaquina = ia.elegirMovimiento(tablero);
+            } else {
+                posMaquina = aleatorio.elegirMovimiento(tablero);
+            }
 
-        tablero.poner(posMaquina, Tablero.maquina);
-        botones[posMaquina / 3][posMaquina % 3].setText("O");
+            tablero.poner(posMaquina, Tablero.maquina);
+            botones[posMaquina / 3][posMaquina % 3].setText("O");
 
-        comprobarFin();
-        turnoMaquina = false;
-    });
+            comprobarFin();
+            turnoMaquina = false;
+        });
 
-    timerMaquina.setRepeats(false);
-    timerMaquina.start();
-}
-    
+        timerMaquina.setRepeats(false);
+        timerMaquina.start();
+    }
 
     private boolean comprobarFin() {
         char g = tablero.ganador();
