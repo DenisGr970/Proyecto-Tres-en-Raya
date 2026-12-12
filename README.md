@@ -38,13 +38,14 @@ El código está organizado bajo separación de responsabilidades dentro de `Pro
 
 ### Opción 1: Ejecutable compilado (`.jar`)
 1. Navega hasta la carpeta `ProyectoInicial/dist/`.
-2. Haz doble clic sobre **`ProyectoInicial.jar`** 
+2. Haz doble clic sobre **`ProyectoInicial.jar`**.
 3. Si tu sistema no tiene asociados los archivos `.jar` a Java 21, ábrelo desde la terminal en esa carpeta con:
    ```bash
    java -jar ProyectoInicial.jar
    
 ### Opción 2: Desde el código fuente (IDE)
-   1. Clona el repositorio : git clone [https://github.com/DenisGr970/Proyecto-Tres-en-Raya.git](https://github.com/DenisGr970/Proyecto-Tres-en-Raya.git)
-   2. Abre la carpeta ProyectoInicial en un IDE Java
-   3. Ejecuta el proyecto con RUN o F6
+   1. Clona el repositorio
+       git clone [https://github.com/DenisGr970/Proyecto-Tres-en-Raya.git](https://github.com/DenisGr970/Proyecto-Tres-en-Raya.git)
+   3. Abre la carpeta ProyectoInicial en un IDE Java
+   4. Ejecuta el proyecto con RUN o F6
 
