@@ -43,5 +43,3 @@ El código está organizado bajo separación de responsabilidades dentro de `Pro
    ```bash
    java -jar ProyectoInicial.jar
 
-
-<img width="857" height="447" alt="image" src="https://github.com/user-attachments/assets/9a8a7b37-facb-43f2-a122-36de35543427" />
